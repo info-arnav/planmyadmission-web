@@ -1,0 +1,33 @@
+.wm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.text {
+  display: inline-block;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  transform: translateY(4%);
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-color: #1c2c4e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+@media (hover: none), (max-width: 900px) {
+  .wm {
+    display: none;
+  }
+}

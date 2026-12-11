@@ -1,0 +1,34 @@
+.sloop {
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+}
+.dragging {
+  cursor: grabbing;
+}
+.sx {
+  touch-action: pan-y;
+}
+.sy {
+  touch-action: pan-x;
+  height: 100%;
+}
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.sy .track {
+  flex-direction: column;
+  width: 100%;
+  height: max-content;
+}
+.group {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+.sy .group {
+  flex-direction: column;
+  padding: 0 0 16px;
+}

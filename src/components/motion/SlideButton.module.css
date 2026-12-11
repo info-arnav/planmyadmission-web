@@ -1,0 +1,59 @@
+.sbtn {
+  display: inline-block;
+  font-weight: 500;
+  font-size: var(--text-0);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  padding: 13px 26px;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+.sbtn:hover {
+  transform: translateY(-1px);
+}
+.gradient {
+  background: var(--gradient-button);
+  color: var(--color-white);
+  border-radius: var(--radius-btn);
+}
+.gradient:hover {
+  box-shadow: var(--shadow-btn-hover);
+}
+.light {
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+.dark {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+.outline {
+  background: transparent;
+  border: 1px solid rgba(207, 218, 238, 0.55);
+  color: var(--color-white);
+}
+.outline:hover {
+  border-color: rgba(207, 218, 238, 0.9);
+}
+.inner {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.lbl {
+  display: block;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.dup {
+  position: absolute;
+  inset: 0;
+  transform: translateY(130%);
+}
+.sbtn:hover .lbl {
+  transform: translateY(-130%);
+}
+.sbtn:hover .dup {
+  transform: translateY(0);
+}

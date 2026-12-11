@@ -1,0 +1,31 @@
+.gridlines {
+  position: absolute;
+  inset: 0 var(--gutter);
+  max-width: calc(var(--page-max) - 2 * var(--gutter));
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+}
+.v {
+  width: 1px;
+  height: 100%;
+  background: var(--gridline, var(--line-light));
+}
+.h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gridline, var(--line-light));
+}
+:global([data-theme-dark]) .v,
+:global([data-theme-dark]) .h {
+  background: var(--gridline, var(--line-dark));
+}
+@media (max-width: 900px) {
+  .v:nth-child(even) {
+    display: none;
+  }
+}

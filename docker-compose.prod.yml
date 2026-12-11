@@ -1,0 +1,53 @@
+name: pma-web
+
+x-healthcheck: &healthcheck-defaults
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 40s
+
+services:
+  mongo:
+    restart: unless-stopped
+    image: mongo:7
+    networks:
+      pma-web-net:
+        aliases:
+          - mongo
+    env_file:
+      - ./prod.env
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      <<: *healthcheck-defaults
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+
+  web:
+    restart: unless-stopped
+    image: ${WEB_IMAGE:?Set WEB_IMAGE}
+    env_file:
+      - ./prod.env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    networks: [pma-web-net]
+    ports:
+      - '127.0.0.1:9600:3000'
+    volumes:
+      - /opt/apps/pma/web/secrets:/secrets:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck-defaults
+      test:
+        - CMD
+        - node
+        - -e
+        - require('http').get('http://localhost:3000/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))
+
+networks:
+  pma-web-net:
+
+volumes:
+  mongo-data:

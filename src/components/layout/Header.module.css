@@ -1,0 +1,284 @@
+.outer {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 56px);
+  width: min(1180px, 100%);
+  justify-content: space-between;
+  padding: 10px 12px 10px 26px;
+  border-radius: 23px;
+  background: var(--glass-bg-ondark);
+  border: 1px solid var(--glass-border-ondark);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--shadow-glass);
+  transition:
+    background var(--duration-base),
+    border-color var(--duration-base),
+    color var(--duration-base),
+    box-shadow var(--duration-base);
+  color: var(--color-white);
+}
+.onLight {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-heading);
+  box-shadow: var(--shadow-card);
+}
+.logo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: var(--text-1);
+  font-weight: 600;
+  color: inherit;
+}
+.links {
+  display: flex;
+  gap: clamp(14px, 2.2vw, 36px);
+  list-style: none;
+}
+.links li {
+  position: relative;
+}
+.links a {
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+.links a:hover,
+.links a:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.hasSub > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.9;
+  cursor: pointer;
+  padding: 0;
+}
+.hasSub > button:hover,
+.open > button {
+  opacity: 1;
+}
+.chev {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.up {
+  transform: rotate(180deg);
+}
+.subpanel {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  min-width: 250px;
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border-radius: var(--radius-btn);
+  background: rgba(10, 17, 33, 0.88);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-border-ondark);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+.subpanel::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+.open .subpanel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.subpanel a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--color-white);
+}
+.subpanel a:hover,
+.subpanel a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+.onLight .subpanel {
+  background: rgba(255, 253, 253, 0.9);
+  border-color: var(--glass-border);
+  box-shadow: 0 12px 28px rgba(7, 14, 29, 0.16);
+}
+.onLight .subpanel a {
+  color: var(--text-heading);
+}
+.onLight .subpanel a:hover {
+  background: rgba(7, 14, 29, 0.06);
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.navCta {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  position: relative;
+}
+.burger span {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    top var(--duration-fast) var(--ease-out);
+}
+.burger span:first-child {
+  top: 15px;
+}
+.burger span:last-child {
+  top: 23px;
+}
+.menuOpen .burger span:first-child {
+  top: 19px;
+  transform: rotate(45deg);
+}
+.menuOpen .burger span:last-child {
+  top: 19px;
+  transform: rotate(-45deg);
+}
+.mnav {
+  display: none;
+}
+@media (max-width: 1200px) {
+  .links {
+    display: none;
+  }
+  .navCta {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+  .mnav {
+    display: block;
+    width: min(1180px, 100%);
+    border-radius: 20px;
+    margin-top: 8px;
+    background: rgba(10, 17, 33, 0.92);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: 0 solid var(--glass-border-ondark);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+      max-height var(--duration-base) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+  .mnavOpen {
+    max-height: min(560px, calc(100vh - 100px));
+    max-height: min(560px, calc(100dvh - 100px));
+    opacity: 1;
+    border-width: 1px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px 20px;
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: left;
+  }
+  .mSub {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--duration-fast) var(--ease-out);
+  }
+  .mSubOpen {
+    max-height: 250px;
+  }
+  .mSub a {
+    display: block;
+    padding: 12px 30px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .mCta {
+    display: block;
+    margin: 16px 20px 18px;
+    text-align: center;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .nav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(10, 17, 33, 0.92);
+  }
+  .nav.onLight {
+    background: rgba(255, 253, 253, 0.94);
+  }
+  .subpanel,
+  .mnav {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,36 @@
+.section {
+  padding: var(--space-section) 0;
+}
+.dark {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.wrap :is(h2) {
+  font-size: var(--text-4);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 0.5em;
+}
+.wrap :is(h3) {
+  font-size: var(--text-3);
+  font-weight: 600;
+  margin: 1.2em 0 0.4em;
+}
+.wrap p {
+  font-size: var(--text-1);
+  color: var(--text-body);
+  margin-bottom: 1em;
+}
+.dark .wrap p {
+  color: var(--text-on-dark-muted);
+}
+.wrap a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
